@@ -14,9 +14,9 @@ Lightweight Kanban board for the Unity Editor built with UI Toolkit. Keep track 
 1) In Unity open: Window → Package Manager.
 2) Click "+" → Add package from git URL...
 3) Paste your repository URL with the `path` parameter:
-   - `https://github.com/YourUser/YourRepo.git?path=Assets/Plugins/com.angrycapsule.kanban`
+   - `https://github.com/angrycapsule/unity-editor-kanban-board.git?path=Assets/Plugins/com.angrycapsule.kanban`
 4) Optionally pin a version/tag:
-   - `https://github.com/YourUser/YourRepo.git?path=Assets/Plugins/com.angrycapsule.kanban#v0.1.0`
+   - `https://github.com/angrycapsule/unity-editor-kanban-board.git?path=Assets/Plugins/com.angrycapsule.kanban#v0.1.0`
 
 ## Quick Start
 - Open the window: Window → Kanban Board.
