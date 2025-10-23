@@ -9,6 +9,7 @@
             <uie:ToolbarButton name="addColumnBtn" text="+ Column" />
             <uie:ToolbarMenu name="filterMenu" text="Show: All" />
             <uie:ToolbarMenu name="assigneeFilterMenu" text="Assignee: All" />
+            <uie:ToolbarMenu name="statusFilterMenu" text="Status: All" />
         </uie:Toolbar>
         <ui:ScrollView name="columnsScroll" mode="Horizontal" class="columns-scroll" />
     </ui:VisualElement>

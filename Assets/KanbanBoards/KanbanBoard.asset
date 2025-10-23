@@ -15,16 +15,8 @@ MonoBehaviour:
   BoardName: My Board
   Columns:
   - ID: 29be80b5300b4b698149734c8f8a7bd0
-    Name: New Column
+    Name: TODO
     Cards:
-    - ID: 1fb30b37257948b5b344d4ee72d162b8
-      Title: New Task
-      Description: '                                                                              '
-      EstimateHours: 0
-      Priority: 3
-      Type: 0
-      Assignee: 
-      Attachments: []
     - ID: 30adc010da5e4013b483c9dea5fed3d4
       Title: New Task
       Description: 
@@ -33,9 +25,41 @@ MonoBehaviour:
       Type: 0
       Assignee: 
       Attachments: []
+    - ID: 2f1618529abc418dbf24871b484a2dc3
+      Title: New Task
+      Description: 
+      EstimateHours: 0
+      Priority: 1
+      Type: 0
+      Assignee: 
+      Attachments: []
+    - ID: 5d4932c1fb054f7ba3c87588336e0c32
+      Title: New Task
+      Description: 
+      EstimateHours: 0
+      Priority: 1
+      Type: 0
+      Assignee: 
+      Attachments: []
+    - ID: 03d60813ee0d48fc97e9bea610a8e2d1
+      Title: New Task
+      Description: 
+      EstimateHours: 0
+      Priority: 1
+      Type: 0
+      Assignee: 
+      Attachments: []
   - ID: 7c0f1a2085a047f39bfef7226be2adbe
-    Name: New Column
-    Cards: []
+    Name: In Progress
+    Cards:
+    - ID: 1fb30b37257948b5b344d4ee72d162b8
+      Title: New Task
+      Description: '                                                                              '
+      EstimateHours: 0
+      Priority: 3
+      Type: 0
+      Assignee: Vlad
+      Attachments: []
   Assignees:
   - Vlad
   - Vasya

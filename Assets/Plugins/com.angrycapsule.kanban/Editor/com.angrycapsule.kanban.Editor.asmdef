@@ -1,0 +1,17 @@
+{
+  "name": "com.angrycapsule.kanban.Editor",
+  "rootNamespace": "com.angrycapsule.kanban.Editor",
+  "references": [
+    "com.angrycapsule.kanban.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "noEngineReferences": false
+}

@@ -40,6 +40,10 @@ namespace com.angrycapsule.kanban.Editor
         private string _currentAssigneeFilter = null; // null or empty => All
         private ToolbarMenu _assigneeFilterMenu;
 
+        // Status filtering and UI
+        private TaskStatus? _currentStatusFilter = null; // null => All statuses
+        private ToolbarMenu _statusFilterMenu;
+
         private readonly Dictionary<KanbanColumn, ListView> _columnLists = new();
 
         private void CreateGUI()
@@ -96,6 +100,10 @@ namespace com.angrycapsule.kanban.Editor
             // Filter menu setup (assignee)
             _assigneeFilterMenu = _root.Q<ToolbarMenu>("assigneeFilterMenu");
             RefreshAssigneeFilterMenu();
+
+            // Filter menu setup (status)
+            _statusFilterMenu = _root.Q<ToolbarMenu>("statusFilterMenu");
+            RefreshStatusFilterMenu();
 
             TryAutoBindFirstBoard();
         }
@@ -263,6 +271,22 @@ namespace com.angrycapsule.kanban.Editor
                     // Update visual style
                     ApplyTypeClass(cardVE, card.Type);
                     // Re-apply filter for this column in case the card becomes hidden/shown
+                    ApplyFilterToColumn(ownerColumn, parentList);
+                });
+            }
+
+            // Status binding
+            var statusField = cardVE.Q<EnumField>("status");
+            if (statusField != null)
+            {
+                statusField.Init(card.Status);
+                statusField.value = card.Status;
+                statusField.label = "Status";
+                statusField.RegisterValueChangedCallback(e =>
+                {
+                    card.Status = (TaskStatus)e.newValue;
+                    _board.MarkDirty();
+                    // Re-apply filter for this column in case the card becomes hidden/shown by status filter
                     ApplyFilterToColumn(ownerColumn, parentList);
                 });
             }
@@ -440,13 +464,19 @@ namespace com.angrycapsule.kanban.Editor
             {
                 q = q.Where(c => string.Equals(c.Assignee, _currentAssigneeFilter, StringComparison.Ordinal));
             }
+            // Status filter
+            if (_currentStatusFilter.HasValue)
+            {
+                var st = _currentStatusFilter.Value;
+                q = q.Where(c => c.Status == st);
+            }
             return q.ToList();
         }
 
         private void ApplyFilterToColumn(KanbanColumn col, ListView list)
         {
             list.itemsSource = GetVisibleCards(col);
-            list.reorderable = _currentFilter == CardFilter.All && string.IsNullOrEmpty(_currentAssigneeFilter);
+            list.reorderable = _currentFilter == CardFilter.All && string.IsNullOrEmpty(_currentAssigneeFilter) && !_currentStatusFilter.HasValue;
             list.Rebuild();
         }
 
@@ -529,6 +559,32 @@ namespace com.angrycapsule.kanban.Editor
 
             // ensure default text
             _assigneeFilterMenu.text = _currentAssigneeFilter == null ? "Assignee: All" : $"Assignee: {_currentAssigneeFilter}";
+        }
+
+        private void RefreshStatusFilterMenu()
+        {
+            if (_statusFilterMenu == null) return;
+            _statusFilterMenu.menu.MenuItems().Clear();
+
+            void SetStatus(TaskStatus? st)
+            {
+                _currentStatusFilter = st;
+                _statusFilterMenu.text = _currentStatusFilter.HasValue ? $"Status: {_currentStatusFilter.Value}" : "Status: All";
+                RefreshAllColumns();
+            }
+
+            // All option
+            _statusFilterMenu.menu.AppendAction("All", a => SetStatus(null), a => !_currentStatusFilter.HasValue ? DropdownMenuAction.Status.Checked : DropdownMenuAction.Status.Normal);
+
+            // Specific statuses
+            foreach (TaskStatus st in Enum.GetValues(typeof(TaskStatus)))
+            {
+                var local = st; // capture
+                _statusFilterMenu.menu.AppendAction(local.ToString(), a => SetStatus(local), a => (_currentStatusFilter.HasValue && _currentStatusFilter.Value.Equals(local)) ? DropdownMenuAction.Status.Checked : DropdownMenuAction.Status.Normal);
+            }
+
+            // ensure default text
+            _statusFilterMenu.text = _currentStatusFilter.HasValue ? $"Status: {_currentStatusFilter.Value}" : "Status: All";
         }
 
         private void SaveBoard()

@@ -13,6 +13,7 @@ namespace com.angrycapsule.kanban.Runtime
         public float EstimateHours;
         public Priority Priority = Priority.Normal;
         public TaskType Type = TaskType.Task;
+        public TaskStatus Status = TaskStatus.Todo;
         public string Assignee; // executor name (null/empty for unassigned)
         public List<AssetRef> Attachments = new();
 

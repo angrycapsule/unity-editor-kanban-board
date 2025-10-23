@@ -3,6 +3,7 @@
         <ui:TextField name="title" class="card-title" />
         <ui:Foldout text="Details" name="details">
             <ui:EnumField name="type" label="Type" />
+            <ui:EnumField name="status" label="Status" />
             <ui:EnumField name="priority" />
             <ui:FloatField name="estimate" label="Estimate (h)" />
             <ui:TextField name="description" label="Description" multiline="true" class="card-desc" />

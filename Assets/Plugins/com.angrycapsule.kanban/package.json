@@ -1,0 +1,12 @@
+{
+  "name": "com.angrycapsule.kanban",
+  "displayName": "AngryCapsule Kanban",
+  "version": "0.1.0",
+  "description": "Lightweight Kanban board tools for Unity Editor with UI Toolkit.",
+  "unity": "2021.3",
+  "type": "tool",
+  "keywords": ["kanban", "editor", "ui toolkit", "productivity"],
+  "author": {
+    "name": "AngryCapsule"
+  }
+}
