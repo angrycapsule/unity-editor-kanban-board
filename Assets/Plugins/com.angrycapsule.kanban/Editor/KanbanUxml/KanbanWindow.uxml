@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="root" class="kanban-root">
+        <uie:Toolbar>
+            <uie:ToolbarButton name="newBoardBtn" text="New Board" />
+            <uie:ToolbarButton name="loadBoardBtn" text="Load Board" />
+            <uie:ToolbarButton name="saveBtn" text="Save" />
+            <ui:TextField name="boardName" value="Board Name" />
+            <uie:ToolbarSpacer />
+            <uie:ToolbarButton name="addColumnBtn" text="+ Column" />
+            <uie:ToolbarMenu name="filterMenu" text="Show: All" />
+            <uie:ToolbarMenu name="assigneeFilterMenu" text="Assignee: All" />
+        </uie:Toolbar>
+        <ui:ScrollView name="columnsScroll" mode="Horizontal" class="columns-scroll" />
+    </ui:VisualElement>
+</ui:UXML>

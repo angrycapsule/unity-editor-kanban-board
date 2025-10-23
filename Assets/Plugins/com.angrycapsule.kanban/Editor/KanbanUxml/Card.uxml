@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="card">
+        <ui:TextField name="title" class="card-title" />
+        <ui:Foldout text="Details" name="details">
+            <ui:EnumField name="type" label="Type" />
+            <ui:EnumField name="priority" />
+            <ui:FloatField name="estimate" label="Estimate (h)" />
+            <ui:TextField name="description" label="Description" multiline="true" class="card-desc" />
+            <ui:VisualElement name="attachments" class="attachments">
+                <ui:Label text="Attachments" />
+                <ui:Button name="addAttachmentBtn" text="+ Attachment" />
+                <ui:VisualElement name="attachmentsList" />
+            </ui:VisualElement>
+        </ui:Foldout>
+        <ui:Button name="removeCardBtn" text="Remove" />
+    </ui:VisualElement>
+</ui:UXML>

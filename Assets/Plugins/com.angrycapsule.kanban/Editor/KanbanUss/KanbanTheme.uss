@@ -1,0 +1,18 @@
+.kanban-root { padding: 4px; }
+.columns-scroll { flex-direction: row; }
+.column { width: 320px; margin: 6px; padding: 6px; border-radius: 6px; border-width: 1px; border-color: #3A3A3A; }
+.column-header { flex-direction: row; align-items: center; justify-content: space-between; }
+.column-title { flex-grow: 1; }
+.cards-list { flex-grow: 1; min-height: 200px; }
+.card { margin: 6px 0; padding: 6px; border-radius: 6px; border-width: 1px; border-color: #4A4A4A; background-color: #000000; }
+.card-title { unity-font-style: bold; color: #FFFFFF; }
+.card-desc { min-height: 120px; color: #FFFFFF; flex-direction: column; width: 100%; }
+.attachments { margin-top: 4px; }
+
+/* Place description label above input and tune spacing */
+.card-desc .unity-base-field__label { width: auto; min-width: 0; margin-bottom: 4px; }
+.card-desc .unity-text-field__input { min-height: 120px; width: 100%; }
+
+/* Card type modifiers */
+.card--task { background-color: #1E3A8A; } /* deep blue tint */
+.card--bug { background-color: #7F1D1D; }  /* deep red tint */

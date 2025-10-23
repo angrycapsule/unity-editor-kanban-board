@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="column">
+        <ui:VisualElement class="column-header">
+            <ui:TextField name="colName" class="column-title" />
+            <ui:Button name="addCardBtn" text="+ Card" />
+            <ui:Button name="removeColumnBtn" text="×" />
+        </ui:VisualElement>
+        <ui:ListView name="cardsList" class="cards-list" />
+    </ui:VisualElement>
+</ui:UXML>
